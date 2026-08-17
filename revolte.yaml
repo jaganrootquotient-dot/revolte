@@ -1,0 +1,83 @@
+revolte:
+  version: "1.0"
+  project: Chat
+  appName: Teams
+
+  # Global Configuration & AI Workflows
+  config:
+    codeReview:
+      summarize: true
+      suggestFixes: true
+      commentStyle: Balanced
+    codeQuality:
+      codeStyle:
+        rules:
+          javascript/arrayCallbackReturn: warn
+    testSuite:
+      command: npm run lint
+
+  workflow:
+    developerWorkflow:
+      enabled: true
+
+  # Environment-specific Overrides
+  env:
+    production:
+      branch: main
+      codeReview: true
+      codeQuality: true
+      testSuite: false
+      services:
+        rid_1:
+          type: WEB_APP
+          name: teams-web
+          entryPoint: index.js
+          properties:
+            indexPage: index.html
+            errorPage: error.html
+            enableCdn: true
+
+    staging:
+      branch: staging
+      codeReview: true
+      codeQuality: true
+      testSuite: false
+      services:
+        rid_1:
+          type: WEB_APP
+          name: teams-web
+          entryPoint: index.js
+          properties:
+            indexPage: index.html
+            errorPage: error.html
+            enableCdn: false
+
+    qa:
+      branch: qa
+      codeReview: true
+      codeQuality: true
+      testSuite: false
+      services:
+        rid_1:
+          type: WEB_APP
+          name: teams-web
+          entryPoint: index.js
+          properties:
+            indexPage: index.html
+            errorPage: error.html
+            enableCdn: false
+
+    # Ephemeral Preview Environment
+    preview:
+      codeReview: true
+      codeQuality: true
+      testSuite: false
+      services:
+        rid_1:
+          type: WEB_APP
+          name: teams-web
+          entryPoint: index.js
+          properties:
+            indexPage: index.html
+            errorPage: error.html
+            enableCdn: false
